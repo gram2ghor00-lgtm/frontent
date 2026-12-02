@@ -6,6 +6,7 @@ import Footer from "@/components/Footer.jsx";
 import ChatFloatingButton from "@/components/ChatFloatingButton.jsx";
 import FetchPatch from "@/components/FetchPatch.jsx";
 import MetaPixel from "@/components/MetaPixel.jsx";
+import { ChromeOnly, MainContainer } from "@/components/SiteChrome.jsx";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -61,13 +62,15 @@ export default function RootLayout({ children }) {
       <body className="min-h-full flex flex-col">
         <MetaPixel />
         <FetchPatch />
-        <HeaderTop />
-        <Navbar />
-        <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          {children}
-        </main>
-        <Footer />
-        <ChatFloatingButton />
+        <ChromeOnly>
+          <HeaderTop />
+          <Navbar />
+        </ChromeOnly>
+        <MainContainer>{children}</MainContainer>
+        <ChromeOnly>
+          <Footer />
+          <ChatFloatingButton />
+        </ChromeOnly>
       </body>
     </html>
   );

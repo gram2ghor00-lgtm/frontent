@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { FiGrid, FiPackage, FiLayout, FiList, FiTruck, FiMenu, FiX, FiSettings, FiHome, FiPercent, FiStar, FiLogOut, FiUsers, FiActivity, FiTrendingUp } from "react-icons/fi";
+import { FiGrid, FiPackage, FiLayout, FiList, FiTruck, FiMenu, FiX, FiSettings, FiHome, FiPercent, FiStar, FiLogOut, FiUsers, FiActivity, FiTrendingUp, FiFileText } from "react-icons/fi";
 import { isAuthenticated, logout, verifyToken } from "@/services/adminAuth";
 
 export default function AdminLayout({ children }) {
@@ -82,6 +82,7 @@ export default function AdminLayout({ children }) {
         { name: 'Honey & Sweets', path: '/admin/honey-sweets', icon: <FiPackage className="w-5 h-5" /> },
         { name: 'Stock Management', path: '/admin/stock', icon: <FiTruck className="w-5 h-5" /> },
         { name: 'Headers', path: '/admin/header', icon: <FiLayout className="w-5 h-5" /> },
+        { name: 'Landing Pages', path: '/admin/landing-pages', icon: <FiFileText className="w-5 h-5" /> },
         { name: 'Discounts', path: '/admin/discount', icon: <FiPercent className="w-5 h-5" /> },
         { name: 'Reviews', path: '/admin/reviews', icon: <FiStar className="w-5 h-5" /> },
         { name: 'Meta Suite', path: '/admin/marketing', icon: <FiTrendingUp className="w-5 h-5" /> },
@@ -135,7 +136,7 @@ export default function AdminLayout({ children }) {
 
                     <div className="flex-1 overflow-y-auto p-4 space-y-1">
                         {menuItems.map((item) => {
-                            const isActive = pathname === item.path;
+                            const isActive = pathname === item.path || (item.path === '/admin/landing-pages' && pathname.startsWith('/admin/landing-pages/'));
                             return (
                                 <Link
                                     key={item.path}
