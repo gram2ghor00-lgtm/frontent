@@ -2,6 +2,7 @@
 import { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { cldImage } from "@/lib/image";
 
 function SearchContent() {
     const [products, setProducts] = useState([]);
@@ -83,7 +84,7 @@ function SearchContent() {
                         >
                             <div className="aspect-square bg-gray-100 rounded-lg overflow-hidden">
                                 <img
-                                    src={product.cover_image}
+                                    src={cldImage(product.cover_image, 400)}
                                     alt={product.firstName}
                                     loading="lazy"
                                     decoding="async"

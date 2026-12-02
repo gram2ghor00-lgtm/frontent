@@ -1,9 +1,10 @@
 "use client";
 import React, { useState, useEffect, useCallback, useRef } from "react";
+import { cldImage } from "@/lib/image";
 
-export default function Showcase() {
-    const [headers, setHeaders] = useState([]);
-    const [loading, setLoading] = useState(true);
+export default function Showcase({ initialHeaders = null }) {
+    const [headers, setHeaders] = useState(initialHeaders || []);
+    const [loading, setLoading] = useState(!initialHeaders);
     const [error, setError] = useState(null);
     const [current, setCurrent] = useState(0);
 
@@ -26,8 +27,8 @@ export default function Showcase() {
                 setLoading(false);
             }
         };
-        fetchHeaders();
-    }, []);
+        if (!initialHeaders) fetchHeaders();
+    }, [initialHeaders]);
 
     useEffect(() => {
         if (headers.length <= 1) return;
@@ -75,7 +76,7 @@ export default function Showcase() {
                         {header.url ? (
                             <a href={header.url} target="_blank" rel="noopener noreferrer" className="block w-full h-full">
                                 <img
-                                    src={header.image}
+                                    src={cldImage(header.image, 1600)}
                                     alt="Gram2Ghor banner"
                                     loading={idx === 0 ? "eager" : "lazy"}
                                     decoding={idx === 0 ? "sync" : "async"}
@@ -85,7 +86,7 @@ export default function Showcase() {
                             </a>
                         ) : (
                             <img
-                                src={header.image}
+                                src={cldImage(header.image, 1600)}
                                 alt="Gram2Ghor banner"
                                 loading={idx === 0 ? "eager" : "lazy"}
                                 decoding={idx === 0 ? "sync" : "async"}

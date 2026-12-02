@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import ProductCardSkeleton from "@/components/ProductCardSkeleton";
+import { cldImage } from "@/lib/image";
 
 export default function CategoryProducts({ categorySlug }) {
     const [products, setProducts] = useState([]);
@@ -78,7 +79,7 @@ export default function CategoryProducts({ categorySlug }) {
                         >
                             <div className="aspect-square bg-gray-100 rounded-lg overflow-hidden">
                                 <img
-                                    src={product.cover_image}
+                                    src={cldImage(product.cover_image, 400)}
                                     alt={product.firstName}
                                     loading="lazy"
                                     decoding="async"

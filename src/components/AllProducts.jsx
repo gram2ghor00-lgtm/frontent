@@ -3,10 +3,11 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { FiEye, FiPlus } from "react-icons/fi";
 import { ProductGridSkeleton } from "./ProductCardSkeleton";
+import { cldImage } from "@/lib/image";
 
-export default function AllProducts() {
-    const [products, setProducts] = useState([]);
-    const [loading, setLoading] = useState(true);
+export default function AllProducts({ initialProducts = null }) {
+    const [products, setProducts] = useState(initialProducts || []);
+    const [loading, setLoading] = useState(!initialProducts);
     const [error, setError] = useState(null);
     const [hoveredProduct, setHoveredProduct] = useState(null);
     const router = useRouter();
@@ -30,8 +31,8 @@ export default function AllProducts() {
             }
         };
 
-        fetchProducts();
-    }, []);
+        if (!initialProducts) fetchProducts();
+    }, [initialProducts]);
 
     const goToProduct = (productId) => {
         router.push(`/product/${productId}`);
@@ -76,7 +77,7 @@ export default function AllProducts() {
             <h2 className="text-xl sm:text-2xl font-bold text-gray-800 text-center mb-6">All Products</h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 max-w-7xl mx-auto fade-in-stagger">
                 {products.map((product) => {
-                    const productImage = product.cover_image || (product.weights && product.weights[0]?.images?.[0]) || null;
+                    const productImage = cldImage(product.cover_image || (product.weights && product.weights[0]?.images?.[0]) || null, 400);
                     const minWeight = getMinDiscountedWeight(product.weights);
                     const hasDiscount = minWeight && minWeight.discountPercent > 0;
                     

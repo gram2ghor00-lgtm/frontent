@@ -3,6 +3,7 @@ import React, { useState, useEffect, useCallback, useRef } from "react";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
 import { FaStar, FaStarHalfAlt, FaRegStar, FaQuoteLeft } from "react-icons/fa";
 import { getReviews } from "@/utils/review";
+import { cldImage } from "@/lib/image";
 
 const renderStars = (rating) => {
     const stars = [];
@@ -21,9 +22,9 @@ const renderStars = (rating) => {
     return stars;
 };
 
-export default function CustomerReviews() {
-    const [reviews, setReviews] = useState([]);
-    const [loading, setLoading] = useState(true);
+export default function CustomerReviews({ initialReviews = null }) {
+    const [reviews, setReviews] = useState(initialReviews || []);
+    const [loading, setLoading] = useState(!initialReviews);
     const [error, setError] = useState(null);
     const [current, setCurrent] = useState(0);
     const sliderRef = useRef(null);
@@ -44,8 +45,8 @@ export default function CustomerReviews() {
             }
         };
 
-        fetchReviews();
-    }, []);
+        if (!initialReviews) fetchReviews();
+    }, [initialReviews]);
 
     useEffect(() => {
         if (reviews.length <= 1) return;
@@ -338,7 +339,7 @@ export default function CustomerReviews() {
                                                 {item.type === 'video' ? (
                                                     <video src={item.url} muted playsInline />
                                                 ) : (
-                                                    <img src={item.url} alt="Customer review photo" loading="lazy" decoding="async" />
+                                                    <img src={cldImage(item.url, 600)} alt="Customer review photo" loading="lazy" decoding="async" />
                                                 )}
                                             </div>
                                         ))}

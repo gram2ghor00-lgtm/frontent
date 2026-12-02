@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FiCheckCircle, FiCheck, FiMinus, FiPlus, FiChevronDown } from "react-icons/fi";
 import { PiWhatsappLogoBold } from "react-icons/pi";
 import { trackPurchase } from "@/lib/metaPixel";
+import { cldImage } from "@/lib/image";
 
 const DELIVERY = [
     { key: "inside_dhaka", label: "ঢাকার মধ্যে", charge: 70 },
@@ -58,7 +59,7 @@ function Hero({ data, theme }) {
         <Section bg={data.bgColor} className="text-center">
             {data.heading && <h1 className="text-3xl sm:text-4xl font-extrabold leading-tight mb-4">{data.heading}</h1>}
             {data.subheading && <p className="text-lg opacity-80 mb-6 whitespace-pre-line">{data.subheading}</p>}
-            {data.image && <img src={data.image} alt={data.heading || ""} className="w-full rounded-2xl shadow-md mb-6" />}
+            {data.image && <img src={cldImage(data.image, 1200)} alt={data.heading || ""} className="w-full rounded-2xl shadow-md mb-6" />}
             <CtaButton text={data.buttonText} theme={theme} />
         </Section>
     );
@@ -81,7 +82,7 @@ function ImageBlock({ data }) {
     if (!data.url) return null;
     return (
         <Section bg={data.bgColor}>
-            <img src={data.url} alt={data.caption || ""} className="w-full rounded-2xl shadow-md" />
+            <img src={cldImage(data.url, 1200)} alt={data.caption || ""} className="w-full rounded-2xl shadow-md" />
             {data.caption && <p className="text-center text-sm opacity-70 mt-3">{data.caption}</p>}
         </Section>
     );
@@ -95,7 +96,7 @@ function Gallery({ data }) {
             <Heading>{data.heading}</Heading>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 {images.map((src, i) => (
-                    <img key={i} src={src} alt="" loading="lazy" className="w-full aspect-square object-cover rounded-xl shadow-sm" />
+                    <img key={i} src={cldImage(src, 600)} alt="" loading="lazy" className="w-full aspect-square object-cover rounded-xl shadow-sm" />
                 ))}
             </div>
         </Section>
@@ -126,7 +127,7 @@ function Features({ data, theme }) {
     return (
         <Section bg={data.bgColor}>
             <Heading>{data.heading}</Heading>
-            {data.image && <img src={data.image} alt="" className="w-full rounded-2xl shadow-md mb-6" />}
+            {data.image && <img src={cldImage(data.image, 1200)} alt="" className="w-full rounded-2xl shadow-md mb-6" />}
             <ul className="space-y-3">
                 {items.map((item, i) => (
                     <li key={i} className="flex items-start gap-3 bg-white/70 border border-black/5 rounded-xl px-4 py-3 text-lg">
@@ -148,7 +149,7 @@ function Testimonials({ data }) {
             <div className="grid sm:grid-cols-2 gap-4">
                 {items.map((t, i) => (
                     <div key={i} className="bg-white border border-black/5 rounded-2xl p-5 shadow-sm">
-                        {t.image && <img src={t.image} alt="" loading="lazy" className="w-full rounded-xl mb-3" />}
+                        {t.image && <img src={cldImage(t.image, 600)} alt="" loading="lazy" className="w-full rounded-xl mb-3" />}
                         {t.text && <p className="leading-relaxed mb-2 whitespace-pre-line">“{t.text}”</p>}
                         {t.name && <p className="font-semibold text-sm opacity-80">— {t.name}</p>}
                     </div>
@@ -375,7 +376,7 @@ function OrderForm({ data, page, theme, preview, slug }) {
                                     >
                                         {isOn && <FiCheck className="w-3.5 h-3.5 text-white" />}
                                     </span>
-                                    {v.image && <img src={v.image} alt="" className="w-12 h-12 rounded-lg object-cover flex-shrink-0" />}
+                                    {v.image && <img src={cldImage(v.image, 200)} alt="" className="w-12 h-12 rounded-lg object-cover flex-shrink-0" />}
                                     <div className="flex-1 min-w-0">
                                         <p className="font-semibold truncate">{v.name}</p>
                                         <p className="text-sm opacity-70">

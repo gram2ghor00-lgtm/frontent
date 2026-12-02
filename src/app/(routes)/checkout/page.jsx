@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { FiArrowLeft, FiCheck } from "react-icons/fi";
 import { PiWhatsappLogoBold } from "react-icons/pi";
 import { trackInitiateCheckout, trackPurchase } from "@/lib/metaPixel";
+import { cldImage } from "@/lib/image";
 
 export default function CheckoutPage() {
     const [cart, setCart] = useState(null);
@@ -309,7 +310,7 @@ export default function CheckoutPage() {
                                 <div key={item._id} className="flex gap-3">
                                     <div className="w-16 h-16 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0">
                                         {item.productImage ? (
-                                            <img src={item.productImage} alt={item.productName} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                                            <img src={cldImage(item.productImage, 200)} alt={item.productName} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                                         ) : (
                                             <div className="w-full h-full flex items-center justify-center text-gray-400 text-xs">No Image</div>
                                         )}

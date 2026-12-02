@@ -3,10 +3,11 @@ import React, { useState, useEffect, useCallback, useRef } from "react";
 import { FiArrowLeft, FiArrowRight, FiEye, FiPlus } from "react-icons/fi";
 import { useRouter } from "next/navigation";
 import ProductCardSkeleton from "./ProductCardSkeleton";
+import { cldImage } from "@/lib/image";
 
-export default function NewArraivals() {
-    const [products, setProducts] = useState([]);
-    const [loading, setLoading] = useState(true);
+export default function NewArraivals({ initialProducts = null }) {
+    const [products, setProducts] = useState(initialProducts || []);
+    const [loading, setLoading] = useState(!initialProducts);
     const [error, setError] = useState(null);
     const [currentIndex, setCurrentIndex] = useState(0);
     const [productsPerView, setProductsPerView] = useState(2);
@@ -48,8 +49,8 @@ export default function NewArraivals() {
             }
         };
 
-        fetchProducts();
-    }, []);
+        if (!initialProducts) fetchProducts();
+    }, [initialProducts]);
 
     useEffect(() => {
         if (products.length <= productsPerView) return;
@@ -152,7 +153,7 @@ export default function NewArraivals() {
                         style={{ transform: `translateX(-${currentIndex * (100 / productsPerView)}%)` }}
                     >
                         {products.map((product) => {
-                            const productImage = product.cover_image || (product.weights && product.weights[0]?.images?.[0]) || null;
+                            const productImage = cldImage(product.cover_image || (product.weights && product.weights[0]?.images?.[0]) || null, 400);
                             const minWeight = getMinDiscountedWeight(product.weights);
                             const hasDiscount = minWeight && minWeight.discountPercent > 0;
 

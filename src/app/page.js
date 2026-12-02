@@ -3,6 +3,7 @@ import NewArrivals from "@/components/New-Arraivals.jsx";
 import AllProducts from "@/components/AllProducts.jsx";
 import TopSelling from "@/components/TopSelling.jsx";
 import CustomerReviews from "@/components/CustomerReviews.jsx";
+import { getHomeData } from "@/lib/serverData";
 
 export const metadata = {
     title: "Gram2Ghor - Pure Organic Products | Ghee, Honey, Oil & More",
@@ -31,14 +32,18 @@ export const metadata = {
     }
 };
 
-export default function Home() {
+// Rebuild the cached homepage at most once a minute; visitors always get ready-made HTML.
+export const revalidate = 60;
+
+export default async function Home() {
+  const { headers, products, topSelling, reviews } = await getHomeData();
   return (
     <div>
-      <Showcase />
-      <NewArrivals />
-      <TopSelling />
-      <AllProducts />
-      <CustomerReviews />
+      <Showcase initialHeaders={headers} />
+      <NewArrivals initialProducts={products ? products.slice(0, 20) : null} />
+      <TopSelling initialProducts={topSelling} />
+      <AllProducts initialProducts={products} />
+      <CustomerReviews initialReviews={reviews} />
     </div>
   );
 }

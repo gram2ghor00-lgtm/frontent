@@ -3,10 +3,11 @@ import React, { useState, useEffect, useCallback } from "react";
 import { FiArrowLeft, FiArrowRight, FiEye, FiPlus } from "react-icons/fi";
 import { useRouter } from "next/navigation";
 import ProductCardSkeleton from "./ProductCardSkeleton";
+import { cldImage } from "@/lib/image";
 
-export default function TopSelling() {
-    const [products, setProducts] = useState([]);
-    const [loading, setLoading] = useState(true);
+export default function TopSelling({ initialProducts = null }) {
+    const [products, setProducts] = useState(initialProducts || []);
+    const [loading, setLoading] = useState(!initialProducts);
     const [error, setError] = useState(null);
     const [currentIndex, setCurrentIndex] = useState(0);
     const [productsPerView, setProductsPerView] = useState(2);
@@ -49,8 +50,8 @@ export default function TopSelling() {
             }
         };
 
-        fetchProducts();
-    }, []);
+        if (!initialProducts) fetchProducts();
+    }, [initialProducts]);
 
     const canScrollLeft = currentIndex > 0;
     const canScrollRight = currentIndex + productsPerView < products.length;
@@ -136,7 +137,7 @@ export default function TopSelling() {
             <div ref={containerRef} className="max-w-7xl mx-auto">
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 fade-in-stagger">
                     {visibleProducts.map((product) => {
-                        const productImage = product.cover_image || (product.weights && product.weights[0]?.images?.[0]) || null;
+                        const productImage = cldImage(product.cover_image || (product.weights && product.weights[0]?.images?.[0]) || null, 400);
                         const minWeight = getMinDiscountedWeight(product.weights);
                         const hasDiscount = minWeight && minWeight.discountPercent > 0;
 

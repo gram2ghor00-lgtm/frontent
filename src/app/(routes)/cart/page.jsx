@@ -2,6 +2,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { FiShoppingCart, FiPlus, FiMinus, FiTrash2, FiArrowLeft } from "react-icons/fi";
+import { cldImage } from "@/lib/image";
 
 export default function CartPage() {
     const [cart, setCart] = useState(null);
@@ -153,7 +154,7 @@ export default function CartPage() {
                             <div className="w-24 h-24 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0">
                                 {item.productImage ? (
                                     <img
-                                        src={item.productImage}
+                                        src={cldImage(item.productImage, 200)}
                                         alt={item.productName}
                                         loading="lazy"
                                         decoding="async"

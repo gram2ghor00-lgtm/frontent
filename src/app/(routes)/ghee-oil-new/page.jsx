@@ -2,6 +2,7 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { FiArrowLeft, FiArrowRight, FiEye, FiPlus } from "react-icons/fi";
 import { useRouter } from "next/navigation";
+import { cldImage } from "@/lib/image";
 
 export default function GheeOilPage() {
     const [products, setProducts] = useState([]);
@@ -136,7 +137,7 @@ export default function GheeOilPage() {
             <div ref={containerRef} className="max-w-7xl mx-auto">
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 fade-in-stagger">
                     {visibleProducts.map((product) => {
-                        const productImage = product.cover_image || (product.weights && product.weights[0]?.images?.[0]) || null;
+                        const productImage = cldImage(product.cover_image || (product.weights && product.weights[0]?.images?.[0]) || null, 400);
                         return (
                             <div
                                 key={product._id}

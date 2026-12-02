@@ -6,6 +6,7 @@ import { FiShoppingCart, FiCheck, FiHelpCircle, FiMessageCircle, FiPhoneCall } f
 import { PiWhatsappLogoBold } from "react-icons/pi";
 import { addToCart } from "@/utils/cart";
 import { trackViewContent, trackAddToCart } from "@/lib/metaPixel";
+import { cldImage } from "@/lib/image";
 
 export default function ProductClient({ productId }) {
     const [product, setProduct] = useState(null);
@@ -248,7 +249,7 @@ export default function ProductClient({ productId }) {
                     <div className="aspect-square bg-gray-100 rounded-lg sm:rounded-xl overflow-hidden mb-3 sm:mb-4">
                         {allImages.length > 0 ? (
                             <img
-                                src={allImages[selectedImage]}
+                                src={cldImage(allImages[selectedImage], 900)}
                                 alt={product.firstName}
                                 loading="eager"
                                 decoding="async"
@@ -273,7 +274,7 @@ export default function ProductClient({ productId }) {
                                     }`}
                                 >
                                     <img
-                                        src={img}
+                                        src={cldImage(img, 200)}
                                         alt={`${product.firstName} ${index + 1}`}
                                         loading="lazy"
                                         decoding="async"
@@ -497,7 +498,7 @@ export default function ProductClient({ productId }) {
                                          >
                                              <div className="aspect-square bg-gray-100 overflow-hidden">
                                                  <img
-                                                     src={item.cover_image || (item.weights?.[0]?.images?.[0]) || '/logo.png'}
+                                                     src={cldImage(item.cover_image || (item.weights?.[0]?.images?.[0]) || '/logo.png', 400)}
                                                      alt={item.firstName}
                                                      loading="lazy"
                                                      decoding="async"

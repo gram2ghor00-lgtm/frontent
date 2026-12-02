@@ -3,6 +3,7 @@ import { useState, useEffect, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { FiPackage, FiCheck, FiTruck, FiClock, FiSearch, FiPhone, FiCalendar, FiAlertCircle, FiStar, FiImage, FiVideo, FiX } from "react-icons/fi";
 import { FaStar, FaStarHalfAlt, FaRegStar } from "react-icons/fa";
+import { cldImage } from "@/lib/image";
 
 function TrackOrderContent() {
     const searchParams = useSearchParams();
@@ -437,7 +438,7 @@ function TrackOrderContent() {
                                         <div className="w-16 h-16 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0">
                                             {item.productImage && (
                                                 <img
-                                                    src={item.productImage}
+                                                    src={cldImage(item.productImage, 200)}
                                                     alt={item.productName}
                                                     className="w-full h-full object-cover"
                                                 />
